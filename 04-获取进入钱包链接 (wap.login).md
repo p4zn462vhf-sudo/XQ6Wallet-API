@@ -1,234 +1,56 @@
+# 获取进入钱包链接 (wap.login)
 
-商户扫码充币下单(scan.deposits.request)
+应用场景：商户系统向平台发起获取进入钱包链接请求，返回对应进入钱包链接
 
-应用场景：钱包用户在商户系统创建的扫码充币订单，向平台发起商户扫码充币下单请求，平台受理返回扫码充币链接，该接口适用于轻度对接的商户。
+**请求报文(业务参数定义)**
 
-请求报文(业务参数定义)
+<table data-header-hidden data-search="false"><thead><tr><th width="156"></th><th width="142"></th><th width="81"></th><th width="96"></th><th></th></tr></thead><tbody><tr><td>节点名</td><td>字段名称</td><td>可空</td><td>类型</td><td>备注</td></tr><tr><td>merchUid</td><td>商户UID</td><td>必填</td><td>N</td><td>商户UID</td></tr><tr><td>currency</td><td>交易币种(法币)</td><td>必填</td><td>C (1,16)</td><td>参考交易币种字典(法币)</td></tr><tr><td>userNo</td><td>用户编号</td><td>必填</td><td>C(1,32)</td><td>发起支付的用户唯一标识</td></tr><tr><td>userName</td><td>用户真实姓名</td><td>必填</td><td>C(1,32)</td><td>用户付款账户的真实姓名</td></tr><tr><td>userIp</td><td>用户IP地址</td><td>必填</td><td>C(1,64)</td><td>用户发起支付时的IP地址</td></tr><tr><td>userLevel</td><td>用户等级</td><td>非必填</td><td>N</td><td>用户等级,如：0、1、2、3、4、5、6、7、8、9等级</td></tr><tr><td>merchInfo</td><td>商户平台信息</td><td>必填</td><td>C (1,30)</td><td>用于在钱包充币页面展示商户平台</td></tr><tr><td>acctNoHistory</td><td>历史账号后缀</td><td>可空</td><td>C (4,50)</td><td>历史账号后缀(后4位)，多个后缀以英文逗号拼接，例如：1111,2222,3333</td></tr><tr><td>expectedAmt</td><td>期望下单金额</td><td>可空</td><td>C (0,13)</td><td>期望下单金额，为String，可以为单个金额或金额区间（金额区间以-拼接，小金额在前，大金额在后），金额范围：1-999999；H5购买页面将优先展示符合期望下单金额的广告</td></tr></tbody></table>
 
-节点名
+**请求报文示例**
 
-字段名称
+{
 
-可空
+&#x20;      "data":"{\\"merchUid\\":\\"42400\\",\\"currency\\":\\"CNY\\"\\"userNo\\":\\"9527\\",\\"userName\\":\\"张三\\",\\"userIp\\":\\"用户真实IP地址\\",\\"userLevel\\":\\"0\\",\\"merchInfo\\":\\"XXX商户\\",\\"acctNoHistory\\":\\"1111,2222,3333\\"}",
 
-类型
+&#x20;      "cusUid": "42400",
 
-备注
+&#x20;      "transCode": "wap.login",
 
-merchUid
+"signMsg":"w4RnasO0wQjwk2g5duZbIPoDZU3RGdhat0Xv3giimOgI8uIQlZDMbjkO2zCCL8qOmUuD+mcntZUkJzztSkaGM/fP3QHaplIWn41QIJ7aDZ5atOMDO4R10xD7HpTPkXgP8xLoeq9HHmRCxIcGEdFmrGUMDqglbtii7MjglQo+mpaIFKKwDEOzNwan4xNdM7s74Z7XITRT/PIEfDCNguy92xERc24aafA26QATi1rJkAFXASI7h9wrHb9EYFLNNwbyi/YLGllwSV8U8+v+XJ+BS0Sx6pSxJx3C+ESYSFhlaE/oT5/QHppRntl1+py510yGji3YvDgpGON6zKjOxbnb9Q==",
 
-商户UID
+&#x20;      "version": "01",
 
-必填
-
-N
-
-商户UID
-
-merchOrderNo
-
-商户单号
-
-必填
-
-C (1,64)
-
-商户系统唯一订单号
-
-currency
-
-交易币种（代币）
-
-必填
-
-C (1,16)
-
-参考交易币种字典
-
-orderAmt
-
-下单数量
-
-必填
-
-N
-
-下单数量
-
-userNo
-
-用户编号
-
-必填
-
-C (1,32)
-
-发起支付的用户唯一标识
-
-userIp
-
-用户IP地址
-
-必填
-
-C (1,64)
-
-用户发起支付时的IP地址
-
-userName
-
-用户真实姓名
-
-必填
-
-C (1,32)
-
-用户付款账户的真实姓名
-
-userLevel
-
-用户等级
-
-可空
-
-N
-
-用户等级，如：0、1、2、3、4、5、6、7、8、9等级，不传默认为98
-
-notifyUrl
-
-交易结果通知地址
-
-必填
-
-C (1,128)
-
-交易结果终态时根据该地址通知商户系统
-
-请求报文示例
-
-{ 
-
-"data":"{"merchUid":48351, "userLevel":99,"userNo":"1120","merchOrderNo":"4813805310","userIp":"127.0.0.1","notifyUrl":"http://127.0.0.1","currency":"TTT","orderAmt":54.47,"userName":"1120"}", 
-
-"cusUid":"48351", 
-
-"transCode":"scan.deposits.request", 
-
-"signMsg":"HauzduENQiV7WVotNpGTGjrGN3m4bx/oYDFgXpTvEqYY4IfgTs4LgulvyeqPHG2ccEGyJFZKSZ80TbupfWSfQ/5NasQ+BhEAlGgf4SiYCepxSuFqiU60Dz7bpSTPtFB3STe/iQNogsV0alsfGpPUtCCSPuRun9plB5bk8MZgm0g+c1iXOcdEH6xd4A+yo4VkkFrGnVz3P1zfmg8XPQCsuOVQgz1VbcHVHdjEoh+jal8/Be6ZXQcH6QLSKbgLZKZ76wV9CQ/FNIsYlqRWujRfGQqL2WpVdoPqrFznyr3ERlEdhLUkV6HrWquyoR/dW50L5FWTcKDnVGhMj5OduGaq7A==", 
-
-"version":"01", 
-
-"reqSn":"483511700644932447" 
+&#x20;      "reqSn": "424001698774299034"
 
 }
 
-响应报文(业务参数定义)
+**响应报文(业务参数定义)**
 
-节点名
+<table data-header-hidden><thead><tr><th width="135"></th><th width="134"></th><th width="74"></th><th width="97"></th><th></th></tr></thead><tbody><tr><td>节点名</td><td>字段名称</td><td>可空</td><td>类型</td><td>备注</td></tr><tr><td>merchUid</td><td>商户UID</td><td>必填</td><td>N</td><td>商户UID</td></tr><tr><td>userNo</td><td>用户编号</td><td>必填</td><td>C(1,32)</td><td>发起支付的用户唯一标识</td></tr><tr><td>userName</td><td>用户真实姓名</td><td>必填</td><td>C(1,32)</td><td>用户付款账户的真实姓名</td></tr><tr><td>userUid</td><td>用户UID</td><td>必填</td><td>N</td><td>用户UID</td></tr><tr><td>url</td><td>进入钱包链接</td><td>必填</td><td>C(1,128)</td><td>进入钱包链接</td></tr></tbody></table>
 
-字段名称
+注:  解析说明\
+1、retCode 为000000，代表获取进入钱包链接成功
 
-可空
+2、retCode 为其它情况，代表获取进入钱包链接失败
 
-类型
+**响应报文示例**
 
-备注
+{
 
-merchUid
+&#x20;      "cusUid": "42400",
 
-商户UID
+&#x20;      "data":"{\\"merchUid\\":42400,\\"userName\\":\\"张三\\",\\"userNo\\":\\"9527\\",\\"userUid\\":1004157,\\"url\\":\\"<http://127.0.0.1:8080/index?data=66E36921213666685DFE68CDE7D9CF026F6579966391C07F9A9FBEC7FD88D9BB7486D9D49011EBD6D2C19F6A16E247C3D128B3828C67A497B49E612EA89DB7999E54CEBFFA222382C455DD5C320E931D0F41FC10C0904146FE910542BF98C25477CE65CFFFE02B170E50ACF4BB541EA56DA5B78D7860C8B453D15983CBDDCD4F780C2B98FFD134BCAB79DB84B5F7734DB59D925B43C657A6A8FB51CD1293834C11DC077C797F744AB7F34CA5BB2DE078812CACDEC4CB39413ACD3A5C668C3670\\\\"}>",
 
-必填
+&#x20;      "reqSn": "424001698774299034",
 
-N
+&#x20;      "retCode": "000000",
 
-商户UID
+&#x20;      "retMsg": "请求成功",
 
-merchOrderNo
+"signMsg":"eswFdIg4etv6B+yRLMk7NgAx+ncmANu/2LL1rXEfbWd4Qd3mFU4FzOch3+6FntenJJoJfzJ7iPS/SzjzvPakT+7GxmTGCvto9SlZ8vpt40cN6Dfck4M1Bae1OU/AG8x0uPyT8Mq5ue12hqKaP6dlJJwsQkQUopN1HVHgVHEkYmQAuBEjPoQRrNzUbsNf0E4sVXa1I9GcM2+ayq6PFY57PwVNVoC4P7vViKKJgXG+oC05+5NTO93Ias6STn+4Au++LdkFGrlD/t2bQptqiCqPDaQyEjVHqybkpaBYHo7l16tX7Zj4D2eKdl6Qd4GE+gWewaSSxmKcW/+gQ7Nt7haq4A==",
 
-商户单号
+&#x20;      "transCode": "wap.login",
 
-必填
-
-C(1,64)
-
-商户系统唯一订单号
-
-userNo
-
-用户编号
-
-必填
-
-C (1,32)
-
-发起支付的用户唯一标识
-
-userName
-
-用户真实姓名
-
-必填
-
-C (1,32)
-
-用户付款账户的真实姓名
-
-orderAmt
-
-下单数量
-
-必填
-
-N
-
-下单数量
-
-url
-
-确认充币链接
-
-必填
-
-C(1,1024)
-
-确认充币链接
-
-remark
-
-业务返回描述
-
-必填
-
-C(1,64)
-
-业务返回描述
-
-注:  解析说明
-1、retCode 为000000，代表商户扫码充币下单受理成功
-
-2、retCode 为其它情况，代表商户扫码充币下单失败
-
-响应报文示例
-
-{ 
-
-"transCode": "scan.deposits.request", 
-
-"version": "01", 
-
-"cusUid": "48351", 
-
-"reqSn": "483511728958665037", 
-
-"retCode": "000000", 
-
-"retMsg": "请求成功", 
-
-"data": "{"merchOrderNo":"7984755206","merchUid":48351,"orderAmt":63.18,"remark":"请求成功","url":"http://127.0.0.1:19010/home?param=eyJuYW1lIjoi5Zyw5ZyoIiwib3JkZXJBbXQiOiI2My4xOCIsInR5cGUiOiIzMSIsImtleSI6IjNjOTFiNjIyOWE4NDRhMDgyYTM4NmFlNDYxYzBiOGE2In0=","userName":"地在","userNo":"20241010"}", 
-
-"signMsg": "eH/M3vkQz4z9E71yWcQQPhPdgSlsSTfgkvdXLLF5K4boBelLArDRbJO126relXZ28cHLYSzJ40nz1VWwuLE6nvSNwYpLBVvDewrb3oik+4g4E+EKYD71L34JURV8hEY4l6d7X7t/EUSXWvympn9Qrwxd8fSEgiPl8gBChT06kRVabsK4yqa1WAe2A/VB5J57cyTjxsgNDZH0k5ZquK8o1t8vlvGYVjkcbjANGbn2cIJGLukVxt/9nDMJItgX28aiBdyVyUSIrLamg3uWYMXXosjg1TFe99r5ui4Sjrr6dn2YzEXPiArKJEn6DVf3pf0Ga0zW5krTQYQYHI0LixYctw==" 
+&#x20;      "version": "01"
 
 }
-
