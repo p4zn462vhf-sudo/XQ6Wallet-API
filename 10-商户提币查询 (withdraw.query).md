@@ -1,76 +1,58 @@
-# 商户提币下单(withdraw.request)
+# 商户提币查询 (withdraw\.query)
 
-**应用场景**：钱包用户在商户系统创建的提币订单，向平台发起商户提币下单请求，审核通过后对应币将从商户的账户提取到钱包用户账户中。
+应用场景：商户系统向平台发起对商户提币下单、商户提币挂单交易查询，平台返回当前商户提币下单、商户提币挂单的交易状态。
 
-***
+**请求报文(业务参数定义)**
 
-### 1. 请求报文
+<table data-header-hidden><thead><tr><th width="162"></th><th width="115"></th><th width="69"></th><th width="97"></th><th></th></tr></thead><tbody><tr><td>节点名</td><td>字段名称</td><td>可空</td><td>类型</td><td>备注</td></tr><tr><td>merchUid</td><td>商户UID</td><td>必填</td><td>N</td><td>商户UID</td></tr><tr><td>merchOrderNo</td><td>商户单号</td><td>可空</td><td>C(0,64)</td><td>与orderNo二选一</td></tr><tr><td>orderNo</td><td>平台单号</td><td>可空</td><td>C(0,19)</td><td>与merchOrderNo二选一</td></tr><tr><td>tradeDate</td><td>交易日期</td><td>可空</td><td>C(0,8)</td><td>下单时返回的交易日期，格式:yyyyMMdd，只使用商户单号查询时，交易日期为必填</td></tr></tbody></table>
 
-#### 业务参数定义
+**请求报文示例**
 
-| 节点名             | 字段名称     | 可空  | 类型        | 备注                              |
-| --------------- | -------- | --- | --------- | ------------------------------- |
-| `merchUid`      | 商户UID    | 必填  | N         | 商户UID                           |
-| `merchOrderNo`  | 商户单号     | 必填  | C (1,64)  | 商户系统唯一订单号                       |
-| `currency`      | 交易币种（代币） | 必填  | C (1,16)  | 参考交易币种字典                        |
-| `orderAmt`      | 下单数量     | 必填  | N         | 下单数量                            |
-| `userNo`        | 用户编号     | 必填  | C (1,32)  | 发起支付的用户唯一标识                     |
-| `userIp`        | 用户IP地址   | 必填  | C (1,64)  | 用户发起支付时的IP地址                    |
-| `userName`      | 用户真实姓名   | 必填  | C (1,32)  | 用户付款账户的真实姓名                     |
-| `userLevel`     | 用户等级     | 非必填 | N         | 用户等级，如：0、1、2、3、4、5、6、7、8、9等级    |
-| `recAddress`    | 提币地址     | 可空  | C (0,128) | 提币地址，获取路径为：进入钱包链接 > 我的 > 提币地址   |
-| `notifyUrl`     | 交易结果通知地址 | 必填  | C (1,128) | 交易结果终态时根据该地址通知商户系统              |
-| `extrasContent` | 扩展内容     | 可空  | C (0,256) | 预留扩展对象，没有则不传，扩展内容序列化后总长度不可超过256 |
-
-#### 请求报文示例
-
-```json
 {
-  "data": "{\"merchUid\":\"42400\",\"merchOrderNo\":\"MB1862504941\",\"currency\":\"CNY\",\"orderAmt\":\"5000\",\"userNo\":\"9527\",\"userIp\":\"用户真实IP\",\"userName\":\"张三\",\"userLevel\":0,\"recAddress\":\"424001000372XCDDFFF80559CDBC51\",\"notifyUrl\":\"127.0.0.1\"}",
-  "cusUid": "42400",
-  "transCode": "withdraw.request",
-  "signMsg": "TWIPO+M23GMvLUd4xQY12AEn9puxq1hOe7mtJoy1N0YkQEaVbFsXiSD6MCQZfijS6xHTBH9jEIQtsY9i7tpzK57e0PRJKJZCXM41FnjQILoWwrA3LaJg/OCQEa510/dQKJcmSnxXIIWD1v+2stnHTwICXUq4moNHBYjTc97t/EzVjuv+n5Lb2uxxXBh8764CfnadqsHBNT3u84u5QFO9X8S4NrInHRtb+JTekBLsUAkpuveRVrwwWkP2DO1/4ILQRjP69b1XnhWp/2x9GZNAl/1ddKhMVLZVkxnZHivLKMloFbRsdhotcFFdqpFtmYrUmomq7vjyQvMBnIOGhpkwyQ==",
-  "version": "01",
-  "reqSn": "424001698775903612"
+
+&#x20;      "data": "{\\"merchUid\\":\\"42400\\",\\"orderNo\\":\\"2023110102163082318\\"}",
+
+&#x20;      "cusUid": "42400",
+
+&#x20;      "transCode": "withdraw\.query",
+
+&#x20;      "signMsg": "0JpmZtFVRKY27s2f2bH0B5smaggw96n/JkFlRQYi7mk0xLJmJKQ25FpE7LLIl7tvXeSQiMPXuNK+bjnnWO1lcFnjmJvFB7EA6LylVHXi2BqZihU0jaMaUf4wPVM+C+cnNLHPTFP/U/yEG3vB95GDd3gHjrVSrryOX7X1gy1qZQStIUFtnRhWivGuTKciqReumOHa7ll8pfeFqiqtB3cBaEas+4Kg1t03pcpHitGB6lzcbQpssI7DKJp/cjqSZbh589k+nUpLLb4MolyyroJ0Z2xUIuAqeNW50SAbTsrJWI8JmUP4DD0OABpjJl4TWXbYxy+O2dcUZuCA+o1+vSTnHQ==",
+
+&#x20;      "version": "01",
+
+&#x20;      "reqSn": "424001698776547193"
+
 }
-```
 
-***
+**响应报文(接口业务参数定义)**
 
-### 2. 响应报文
+<table data-header-hidden data-search="false"><thead><tr><th width="165"></th><th width="134"></th><th width="81"></th><th width="107"></th><th></th></tr></thead><tbody><tr><td>节点名</td><td>字段名称</td><td>可空</td><td>类型</td><td>备注</td></tr><tr><td>merchUid</td><td>商户UID</td><td>必填</td><td>N</td><td>商户UID</td></tr><tr><td>merchOrderNo</td><td>商户单号</td><td>必填</td><td>C(1,64)</td><td>商户系统唯一订单号</td></tr><tr><td>orderNo</td><td>平台单号</td><td>必填</td><td>C(19)</td><td>平台唯一订单号</td></tr><tr><td>tradeDate</td><td>交易日期</td><td>必填</td><td>C(8)</td><td>平台下单日期，格式:yyyyMMdd</td></tr><tr><td>userNo</td><td>用户编号</td><td>必填</td><td>C (1,32)</td><td>发起支付的用户唯一标识</td></tr><tr><td>userName</td><td>用户真实姓名</td><td>必填</td><td>C (1,32)</td><td>用户付款账户的真实姓名</td></tr><tr><td>orderAmt</td><td>下单数量</td><td>必填</td><td>N</td><td>下单数量</td></tr><tr><td>payAmt</td><td>实际交易数量</td><td>可空</td><td>N</td><td>实际交易数量，交易成功时返回</td></tr><tr><td>status</td><td>订单状态</td><td>必填</td><td>N</td><td>10:处理中; 100:交易成功；-100:交易失败</td></tr><tr><td>payTime</td><td>交易完成时间</td><td>可空</td><td>C(0,21)</td><td>交易成功时返回</td></tr><tr><td>recAddress</td><td>提币地址</td><td>可空</td><td>C (0,128)</td><td>提币地址，在进入钱包链接>我的>提币地址</td></tr><tr><td>extrasContent</td><td>扩展内容</td><td>可空</td><td>C (0,256)</td><td>预留扩展对象，没有则不传，扩展内容序列化后总长度不可超过256</td></tr><tr><td>remark</td><td>业务返回描述</td><td>必填</td><td>C(1,64)</td><td>业务返回描述</td></tr></tbody></table>
 
-#### 业务参数定义
+注:  解析说明\
+1、retCode 为000000，代表提币查询成功，以data中status为判定交易是否成功（status = 100,代表提币交易成功，不代表提币的挂单到账，挂单是否到账，请关注提币到账确认链接中订单状态）
 
-| 节点名             | 字段名称   | 可空 | 类型        | 备注                                                      |
-| --------------- | ------ | -- | --------- | ------------------------------------------------------- |
-| `merchUid`      | 商户UID  | 必填 | N         | 商户UID                                                   |
-| `merchOrderNo`  | 商户单号   | 必填 | C(1,64)   | 商户系统唯一订单号                                               |
-| `userUid`       | 用户UID  | 必填 | N         | 用户UID                                                   |
-| `orderNo`       | 平台单号   | 必填 | C(19)     | 平台唯一订单号                                                 |
-| `tradeDate`     | 交易日期   | 必填 | C(8)      | 平台下单日期，格式:yyyyMMdd                                      |
-| `orderAmt`      | 下单数量   | 必填 | N         | 下单数量                                                    |
-| `recAddress`    | 提币地址   | 必填 | C (0,128) | 提币地址                                                    |
-| `status`        | 下单状态   | 必填 | N         | <p><code>10</code>: 下单成功<br><code>-100</code>: 下单失败</p> |
-| `remark`        | 业务返回描述 | 必填 | C(1,64)   | 业务返回描述                                                  |
-| `extrasContent` | 扩展内容   | 可空 | C (0,256) | 预留扩展对象，没有则不传，扩展内容序列化后总长度不可超过256                         |
+2、retCode 为000010，代表未查询到订单信息，可以判定交易失败
 
-> **解析说明**：
->
-> 1. `retCode` 为 `000000`，并且 `data` 中的 `status` 为 `10`，代表提币下单受理成功（不代表交易成功）。
-> 2. `retCode` 为 `000000`，并且 `data` 中的 `status` 为 `-100`，代表提币下单失败（代表交易失败）。
-> 3. `retCode` 为其它情况，请以“商户提币订单查询”中的结果来判定交易是否成功。
+3、retCode 为其它情况，代表提币查询失败，请重新查询
 
-#### 响应报文示例
+**1.1.1.1   响应报文**
 
-```json
 {
-  "cusUid": "42400",
-  "data": "{\"merchUid\":42400,\"merchOrderNo\":\"MB2025958404\",\"userUid\":1004157,\"orderNo\":\"2023110102145782317\",\"tradeDate\":\"20231101\",\"orderAmt\":5000,\"recAddress\":\"424001000372XCDDFFF80559CDBC51\",\"status\":10,\"remark\":\"请求成功\"}",
-  "reqSn": "424001698776095079",
-  "retCode": "000000",
-  "retMsg": "请求成功",
-  "signMsg": "kj3NUvpEoFpWhi6VyNEWVVLVb69LpCHv7OwpbsXUEO0Icw2jOwi3LJUFeSG7KtMze6bi/UaHh0b/h2s3Em1UT+5HdV6++wGWaAE6AtF3Sx7ylp9i6GNeoAz4WTv3JmF/E9dD9ezCQiZGfDgnUEyAclKD8UEq0egYKTKGtEwGb7intqLJM7xf25pr3z/3ugoTd+kcBueeoIDmjbxfWIliExqsJG6tT3JA2vDx820ImC1kim86go7dqWRIoqg89Zcns7HyF9NlDTR7cMWXXWtAiFIj1EwWDf44AVRWvNFxRp0ZsXdD40ZZ7pV2GneaVz+UG2YbuNRD+K3mSYfvX+xyWw==",
-  "transCode": "withdraw.request",
-  "version": "01"
+
+&#x20;      "cusUid": "42400",
+
+&#x20;      "data":"{\\"merchUid\\":42400,\\"merchOrderNo\\":\\"MB7625514709\\",\\"orderNo\\":\\"2023110102163082318\\",\\"tradeDate\\":\\"20231101\\",\\"userNo\\":\\"9528\\",\\"userName\\":\\"张三\\",\\"orderAmt\\":900,\\"payAmt\\":900,\\"status\\":100,\\"payTime\\":\\"2023-11-01 02:16:30\\",\\"recAddress\\":\\"424001000372XCDDFFF80559CDBC51\\",\\"remark\\":\\"提币结果推送商户结果失败:出售挂单未下架\\"}",
+
+&#x20;      "reqSn": "424001698776547193",
+
+&#x20;      "retCode": "000000",
+
+&#x20;      "retMsg": "请求成功",
+
+"signMsg":"iShcU4n75YUaINaPRMpJfMgdSkphTo+GkJFIWcYXnHpxZ6f1xGd5N0sAoihE08i8TpquL8ZiHJbUXsFQ3+73sbE8WeWqnISj1VTu+sW4wZwaFZbnCi4068sjWcXoWJ4a/wd6LpRCfLa05EuUdVXYDoxEAS9KiWyVN2SRk8YL7CMVDRFx3bu6x1HmZ3Y5+No8QVTSSlctcIAe3DMnvRsHZvzfqc1ZmrXUmvqajwe3vBSqLANU894lqo9QiS+kIqGF7AlwVa3N0jnMYg2LIuVlKkfZMvBpeFdwlGKdtVfuiuJuVkNHg9OjhF5cEOucYlOjbzUW+I/fBRcTeNngTrxYCQ==",
+
+&#x20;      "transCode": "withdraw\.query",
+
+&#x20;      "version": "01"
+
 }
-```
